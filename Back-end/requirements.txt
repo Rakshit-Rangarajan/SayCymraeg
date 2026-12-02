@@ -5,6 +5,7 @@ python-dotenv
 gTTS
 firebase-admin
 apispec[yaml]
+marshmallow
 apispec-webframeworks
 flask-swagger-ui
 SpeechRecognition

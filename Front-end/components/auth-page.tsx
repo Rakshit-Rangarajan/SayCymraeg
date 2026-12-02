@@ -59,6 +59,7 @@ export function AuthPage({ onLogin, onSignup, onGoogleSignIn, error }: AuthPageP
             <Languages className="w-12 h-12 mx-auto text-yellow-500 mb-4" />
             <h1 className="text-3xl font-bold text-slate-800 dark:text-white">Croeso i Dysgu Cymraeg!</h1>
             <p className="text-slate-600 dark:text-slate-300">Welcome to Learn Welsh!</p>
+            <a href="/practice/index.html" className="mt-3 inline-block font-semibold underline underline-offset-4">Try a lesson without signing in</a>
         </div>
         <Tabs defaultValue="login" className="w-full">
           <TabsList className="grid w-full grid-cols-2">

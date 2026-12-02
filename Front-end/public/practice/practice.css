@@ -1,0 +1,75 @@
+:root {
+  color-scheme: light;
+  --ink: #18372d;
+  --muted: #4c665a;
+  --paper: #faf7ed;
+  --card: #fffdf7;
+  --line: #cad4c6;
+  --leaf: #28553f;
+  --accent: #8c362e;
+  font: 1rem/1.5 system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+
+.site-header, footer {
+  width: min(calc(100% - 2rem), 65rem);
+  margin-inline: auto;
+  padding-block: 1.1rem;
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.site-header { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--line); }
+.site-header span:first-child { font-weight: 750; color: var(--ink); }
+footer { margin-top: 2rem; border-top: 1px solid var(--line); }
+main { width: min(calc(100% - 2rem), 48rem); margin-inline: auto; }
+.intro { padding-block: clamp(1.75rem, 5vw, 4rem) 1.6rem; }
+.intro > p:last-child { margin-bottom: 0; color: var(--muted); }
+.eyebrow { margin: 0; color: var(--accent); font-weight: 750; letter-spacing: .1em; }
+h1, h2 { margin: 0; font: 400 clamp(2.25rem, 6vw, 4.25rem)/1.12 Georgia, serif; }
+h1 { margin-top: .35rem; }
+h2 { font-size: clamp(2rem, 5.5vw, 3.7rem); }
+
+.lesson {
+  padding: clamp(1.15rem, 4vw, 2.5rem);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  box-shadow: 0 1rem 2rem #3049380b;
+}
+
+.progress-row { display: grid; gap: .5rem; margin-bottom: 1.4rem; color: var(--muted); font-size: .9rem; }
+progress { width: 100%; height: .5rem; accent-color: var(--leaf); }
+.translation { margin: .6rem 0 0; color: var(--accent); font-size: 1.25rem; font-weight: 650; }
+.answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; margin-top: 1.15rem; }
+.feedback { min-height: 1.5em; margin-block: .9rem; color: var(--muted); }
+.controls { display: flex; flex-wrap: wrap; gap: .55rem; }
+
+button {
+  min-height: 2.75rem;
+  padding: .6rem .9rem;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) { border-color: var(--leaf); }
+button:focus-visible, h2:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+button:disabled { color: var(--muted); cursor: default; }
+button.primary:disabled { color: var(--ink); background: #e6ebdf; }
+.answers button { text-align: left; }
+.answers button[aria-pressed="true"] { border-color: var(--accent); }
+.primary { background: var(--leaf); color: white; border-color: var(--leaf); }
+
+@media (max-width: 32rem) {
+  .answers { grid-template-columns: 1fr; }
+}

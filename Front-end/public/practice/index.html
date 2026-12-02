@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Practice four everyday Welsh phrases, then take a short quiz.">
+    <title>Everyday Welsh · SayCymraeg</title>
+    <link rel="stylesheet" href="practice.css">
+    <script src="practice.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header"><span>SayCymraeg</span><span>Offline practice</span></header>
+    <main>
+      <div class="intro">
+        <p class="eyebrow" lang="cy">Croeso</p>
+        <h1>Everyday Welsh</h1>
+        <p>Learn four useful phrases, then check what you remember.</p>
+      </div>
+      <section class="lesson" aria-label="Lesson">
+        <div class="progress-row">
+          <span id="step-label"></span>
+          <progress id="progress" aria-label="Lesson progress"></progress>
+        </div>
+        <h2 id="phrase" tabindex="-1" lang="cy"></h2>
+        <p id="translation" class="translation" hidden></p>
+        <div id="answers" class="answers" aria-label="Choose the English meaning" hidden></div>
+        <p id="feedback" role="status" class="feedback"></p>
+        <div class="controls">
+          <button id="reveal" type="button" aria-controls="translation" aria-expanded="false">Show meaning</button>
+          <button id="next" type="button" class="primary">Next card</button>
+        </div>
+        <noscript><p>Enable JavaScript to use the flashcards and quiz.</p></noscript>
+      </section>
+    </main>
+    <footer>SayCymraeg · A short practice lesson for Welsh learners</footer>
+  </body>
+</html>

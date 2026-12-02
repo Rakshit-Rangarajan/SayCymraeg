@@ -1,5 +1,6 @@
 import random
 import json
+import os
 import re
 from flask import Flask, request, jsonify, send_file, redirect
 from flask_cors import CORS
@@ -19,16 +20,17 @@ from apispec.ext.marshmallow import MarshmallowPlugin
 from apispec_webframeworks.flask import FlaskPlugin
 from flask_swagger_ui import get_swaggerui_blueprint
 
+load_dotenv()
+
 # --- SETUP FIREBASE ---
 try:
-    cred = credentials.Certificate("serviceAccountKey.json")
+    cred = credentials.Certificate(os.getenv("GOOGLE_APPLICATION_CREDENTIALS", "serviceAccountKey.json"))
     firebase_admin.initialize_app(cred)
     db = firestore.client()
 except Exception as e:
     print(f"ERROR: Could not initialize Firebase Admin SDK. {e}")
     db = None
 
-load_dotenv()
 app = Flask(__name__)
 CORS(app)
 
@@ -255,7 +257,7 @@ def analyze_speech():
         return jsonify({"error": "Could not understand audio", "score": 0, "transcribedText": "..."})
     except Exception as ex:
         app.logger.error(f"Error in analyze_speech: {ex}", exc_info=True)
-        return jsonify({"error": str(e), "score": 0}), 500
+        return jsonify({"error": "Speech analysis is unavailable.", "score": 0}), 500
 
 
 @app.route('/api/chat', methods=['POST'])
